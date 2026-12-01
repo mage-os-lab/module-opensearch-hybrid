@@ -53,7 +53,8 @@ def test_fixture_installs_public_mageos_and_verifies_the_module() -> None:
     assert 'module_install_root="${MAGEOS_MODULE_INSTALL_ROOT:-${module_root}}"' in runner
     assert '"${module_install_root}"' in runner
     assert "mage-os/project-community-edition" in runner
-    assert '"3.4.0"' in runner
+    assert 'mageos_version="${MAGEOS_VERSION:-3.4.0}"' in runner
+    assert '"${mageos_version}"' in runner
     assert "https://repo.mage-os.org/" in runner
     assert "hyva-themes" not in runner
     assert "mage-os/mageos-async-events:^4.0.8" in runner
@@ -146,9 +147,11 @@ def test_workflow_is_immutable_and_runs_supported_install_and_upgrade_fixtures()
     assert "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1" in workflow
     assert "shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240" in workflow
     assert "fixture: fresh-3.4" in workflow
+    assert "fixture: fresh-4.0" in workflow
     assert "fixture: upgrade-3.3-to-3.4" in workflow
-    assert workflow.count("php: '8.4'") == 2
-    assert workflow.count("php: '8.5'") == 1
+    assert workflow.count("php: '8.4'") == 3
+    assert workflow.count("php: '8.5'") == 2
+    assert "MAGEOS_VERSION: ${{ matrix.mageos }}" in workflow
     assert "php-version: ${{ matrix.php }}" in workflow
     assert "composer validate --strict --no-check-publish" in workflow
     assert "Configure fixture paths" in workflow
