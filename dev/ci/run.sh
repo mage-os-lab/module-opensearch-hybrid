@@ -9,7 +9,12 @@ fixture_parent="${RUNNER_TEMP:-/tmp}"
 sbom_tool_root="${MAGEOS_SBOM_TOOL_ROOT:-${fixture_parent}/mageos-opensearch-hybrid-sbom-tool}"
 fixture_root="${MAGEOS_FIXTURE_ROOT:-${fixture_parent}/mageos-opensearch-hybrid-ci}"
 sbom_path="${MAGEOS_SBOM_PATH:-${fixture_root}/var/mage-os-module-opensearch-hybrid.cdx.json}"
+mageos_version="${MAGEOS_VERSION:-3.4.0}"
 
+if [[ ! "${mageos_version}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+    echo "MAGEOS_VERSION must be an exact x.y.z Mage-OS version." >&2
+    exit 2
+fi
 if [[ ! -f "${module_install_root}/composer.json" ]]; then
     echo "Module install root does not contain composer.json: ${module_install_root}" >&2
     exit 2
@@ -29,7 +34,7 @@ composer create-project \
     --repository-url=https://repo.mage-os.org/ \
     mage-os/project-community-edition \
     "${fixture_root}" \
-    "3.4.0"
+    "${mageos_version}"
 
 composer --working-dir="${fixture_root}" config \
     repositories.mageos-opensearch-hybrid \

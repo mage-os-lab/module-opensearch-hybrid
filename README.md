@@ -16,16 +16,16 @@ Each store requires a validated generation and explicit activation.
 
 | Component | Supported target |
 | --- | --- |
-| Mage-OS | 3.5.x |
+| Mage-OS | 3.4.x to 4.0.x |
 | PHP | 8.4 or 8.5 |
 | OpenSearch | 3.8.x |
 | Mage-OS Async Events | 4.0.8 or newer within major version 4 |
 | Queue transport | RabbitMQ 4.1 |
 | Encoder | Qualified Linux amd64 CPU runtime with the frozen Arctic Embed M v2 model |
 
-The release target is Mage-OS 3.5.x. The current Composer constraints and CI fixtures
-still use Mage-OS 3.4.x; use that platform for evaluation until 3.5 compatibility
-has been updated and validated.
+Composer accepts Mage-OS 3.4 to 4.0. CI installs Mage-OS 3.4.0 and 4.0.0 fresh on
+PHP 8.4 and 8.5. The upgrade fixture still upgrades 3.3.0 to 3.4.0, and the
+large-catalog qualification still runs on 3.4.0.
 
 The module package alone does not include model weights or a qualified encoder
 image. See [current limitations](docs/LIMITATIONS.md) before

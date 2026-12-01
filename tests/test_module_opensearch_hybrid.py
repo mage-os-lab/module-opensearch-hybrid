@@ -782,11 +782,11 @@ def test_salability_changes_use_priority_only_refresh_and_preserve_only_matching
     assert "getVectorForSource" in embedding
 
     required = composer["require"]
-    assert required["mage-os/module-inventory-catalog"] == "3.4.*"
-    assert required["mage-os/module-inventory-catalog-api"] == "3.4.*"
-    assert required["mage-os/module-inventory-catalog-search"] == "3.4.*"
-    assert required["mage-os/module-inventory-indexer"] == "3.4.*"
-    assert required["mage-os/module-inventory-sales-api"] == "3.4.*"
+    assert required["mage-os/module-inventory-catalog"] == "^3.4 || ^4.0"
+    assert required["mage-os/module-inventory-catalog-api"] == "^3.4 || ^4.0"
+    assert required["mage-os/module-inventory-catalog-search"] == "^3.4 || ^4.0"
+    assert required["mage-os/module-inventory-indexer"] == "^3.4 || ^4.0"
+    assert required["mage-os/module-inventory-sales-api"] == "^3.4 || ^4.0"
     sequence = {
         item.attrib["name"] for item in module_xml.findall("module/sequence/module")
     }
